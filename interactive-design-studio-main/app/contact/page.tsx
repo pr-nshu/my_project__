@@ -1,23 +1,11 @@
-import { createFileRoute } from "@tanstack/react-router";
+"use client";
+
+import Link from "next/link";
 import { TopBar } from "@/components/site/TopBar";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 
-export const Route = createFileRoute("/contact")({
-  component: ContactPage,
-  head: () => ({
-    meta: [
-      { title: "Contact Us - Consulate General of India, Jaffna" },
-      {
-        name: "description",
-        content:
-          "Contact details for Consulate General of India, Jaffna including address, office hours, phone numbers, and official channels.",
-      },
-    ],
-  }),
-});
-
-function ContactPage() {
+export default function ContactPage() {
   return (
     <div className="min-h-screen bg-background">
       <TopBar />
@@ -25,9 +13,9 @@ function ContactPage() {
 
       <main className="mx-auto max-w-6xl px-4 py-8 md:py-10">
         <div className="mb-5 text-sm text-muted-foreground">
-          <a href="/" className="text-navy hover:text-gold transition-colors">
+          <Link href="/" className="text-navy transition-colors hover:text-gold">
             Home
-          </a>
+          </Link>
           <span className="mx-1">&gt;</span>
           <span className="font-medium text-navy">Contact</span>
         </div>
@@ -74,14 +62,18 @@ function ContactPage() {
                   <th className="w-[12%] border-r border-border bg-secondary/60 px-4 py-3 text-left font-semibold text-navy">
                     Fax
                   </th>
-                  <td className="px-4 py-3 leading-relaxed text-foreground/90">+ 94-21-2219675, 2220503</td>
+                  <td className="px-4 py-3 leading-relaxed text-foreground/90">
+                    + 94-21-2219675, 2220503
+                  </td>
                 </tr>
 
                 <tr className="border-b border-border bg-secondary/30">
                   <th className="border-r border-border px-4 py-3 text-left font-semibold text-navy">
                     Office Hours
                   </th>
-                  <td className="border-r border-border px-4 py-3 leading-relaxed text-foreground/90">9.00 AM to 5.30 PM</td>
+                  <td className="border-r border-border px-4 py-3 leading-relaxed text-foreground/90">
+                    9.00 AM to 5.30 PM
+                  </td>
                   <th className="border-r border-border px-4 py-3 text-left font-semibold text-navy whitespace-nowrap">
                     Working days
                   </th>
@@ -97,7 +89,7 @@ function ContactPage() {
                       href="https://www.cgijaffna.gov.in"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-navy hover:text-gold underline transition-colors"
+                      className="text-navy underline transition-colors hover:text-gold"
                     >
                       www.cgijaffna.gov.in
                     </a>
@@ -118,7 +110,7 @@ function ContactPage() {
                       href="https://www.facebook.com/CGJaffna"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-navy hover:text-gold underline transition-colors"
+                      className="text-navy underline transition-colors hover:text-gold"
                     >
                       https://www.facebook.com/CGJaffna
                     </a>
@@ -137,24 +129,24 @@ function ContactPage() {
             <p className="text-sm leading-relaxed md:text-base">
               For queries related to Indian Passport, Indian Visas &amp; Consular matters, please
               contact +94-21-2220995, +94-21-2220504/5, email:
-              <span className="text-navy font-medium"> cons[dot]jaffna[at]mea[dot]gov[dot]in</span>
+              <span className="font-medium text-navy"> cons[dot]jaffna[at]mea[dot]gov[dot]in</span>
             </p>
 
             <p className="text-sm leading-relaxed md:text-base">
               For queries related to ICCR Scholarship, ITEC Training, Education matters: please
               contact 00-94-21-2219085, email:
-              <span className="text-navy font-medium"> dc[dot]jaffna[at]mea[dot]gov[dot]in</span>
+              <span className="font-medium text-navy"> dc[dot]jaffna[at]mea[dot]gov[dot]in</span>
             </p>
 
             <p className="text-sm leading-relaxed md:text-base">
               For queries related to Commercial, Culture &amp; Info matters: please contact
               00-94-21-2219671, email:
-              <span className="text-navy font-medium"> comm[dot]jaffna[at]mea[dot]gov[dot]in</span>
+              <span className="font-medium text-navy"> comm[dot]jaffna[at]mea[dot]gov[dot]in</span>
             </p>
 
             <p className="text-sm leading-relaxed md:text-base">
               For queries related to Press: please contact 00-94-21-2219085, email:
-              <span className="text-navy font-medium"> dc[dot]jaffna[at]mea[dot]gov[dot]in</span>
+              <span className="font-medium text-navy"> dc[dot]jaffna[at]mea[dot]gov[dot]in</span>
             </p>
 
             <p className="text-center text-xl tracking-widest text-navy/70">*******</p>

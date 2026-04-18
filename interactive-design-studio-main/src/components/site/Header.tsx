@@ -1,7 +1,12 @@
 import { useEffect, useState, type FormEvent } from "react";
+import Link from "next/link";
 import { ChevronDown, Menu, X, Search } from "lucide-react";
 import satyamavJyata from "@/assets/satyamav-jyata.png";
 import sriLankaFlag from "@/assets/sri-lanka.png";
+
+const toAssetSrc = (asset: string | { src: string }) =>
+  typeof asset === "string" ? asset : asset.src;
+const isInternalHref = (href?: string) => Boolean(href && href.startsWith("/"));
 
 const nav = [
   { label: "Home", href: "/" },
@@ -10,7 +15,6 @@ const nav = [
     children: [
       { label: "Consul General", href: "/consul-general" },
       { label: "Officer List", href: "/office-list" },
-      
     ],
   },
   {
@@ -24,8 +28,14 @@ const nav = [
   {
     label: "India-Sri Lanka Relations",
     children: [
-      { label: "India-Sri Lanka Bilateral Relations", href: "/india-sri-lanka-bilateral-relations" },
-      { label: "India-Sri Lanka Economic And Trade Engagement", href: "/india-sri-lanka-economic-and-trade-engagement" },
+      {
+        label: "India-Sri Lanka Bilateral Relations",
+        href: "/india-sri-lanka-bilateral-relations",
+      },
+      {
+        label: "India-Sri Lanka Economic And Trade Engagement",
+        href: "/india-sri-lanka-economic-and-trade-engagement",
+      },
     ],
   },
   {
@@ -95,7 +105,7 @@ function LiveClock() {
       <div suppressHydrationWarning className="flex items-center gap-2 justify-end">
         <span>{now ? formatTime(now, "Asia/Colombo") : "\u00A0"}</span>
         <img
-          src={sriLankaFlag}
+          src={toAssetSrc(sriLankaFlag)}
           alt="Sri Lanka flag"
           width={24}
           height={14}
@@ -168,9 +178,9 @@ export function Header() {
       <div className="bg-white text-navy border-b border-border">
         <div className="mx-auto max-w-[1400px] px-4 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
           <div className="flex items-center justify-between gap-3">
-            <a href="/" className="flex items-center gap-3 shrink-0">
+            <Link href="/" className="flex items-center gap-3 shrink-0">
               <img
-                src={satyamavJyata}
+                src={toAssetSrc(satyamavJyata)}
                 alt="State Emblem of India — Satyamev Jayate"
                 width={64}
                 height={64}
@@ -180,11 +190,9 @@ export function Header() {
                 <div className="font-display text-base sm:text-lg md:text-xl font-bold text-navy">
                   Consulate General of India
                 </div>
-                <div className="text-[11px] md:text-xs text-navy/70">
-                  Jaffna, Sri Lanka
-                </div>
+                <div className="text-[11px] md:text-xs text-navy/70">Jaffna, Sri Lanka</div>
               </div>
-            </a>
+            </Link>
             <button
               className="lg:hidden p-2 text-navy"
               onClick={() => setOpen((v) => !v)}
@@ -213,12 +221,21 @@ export function Header() {
                 onMouseLeave={() => setActive(null)}
               >
                 {item.href && !item.children ? (
-                  <a
-                    href={item.href}
-                    className="flex items-center gap-1 px-3 py-3 text-sm font-medium hover:text-gold transition"
-                  >
-                    {item.label}
-                  </a>
+                  isInternalHref(item.href) ? (
+                    <Link
+                      href={item.href}
+                      className="flex items-center gap-1 px-3 py-3 text-sm font-medium transition hover:text-gold"
+                    >
+                      {item.label}
+                    </Link>
+                  ) : (
+                    <a
+                      href={item.href}
+                      className="flex items-center gap-1 px-3 py-3 text-sm font-medium transition hover:text-gold"
+                    >
+                      {item.label}
+                    </a>
+                  )
                 ) : (
                   <button className="flex items-center gap-1 px-3 py-3 text-sm font-medium hover:text-gold transition">
                     {item.label}
@@ -227,17 +244,27 @@ export function Header() {
                 )}
                 {item.children && active === item.label && (
                   <div className="absolute left-0 top-full bg-white text-foreground rounded-md shadow-elevated min-w-[240px] py-2 z-50 animate-in fade-in slide-in-from-top-1">
-                    {item.children.map((c) => (
-                      <a
-                        key={c.label}
-                        href={c.href}
-                        target={c.href?.startsWith("http") ? "_blank" : undefined}
-                        rel={c.href?.startsWith("http") ? "noopener,noreferrer" : undefined}
-                        className="block px-4 py-2 text-sm hover:bg-secondary hover:text-navy transition"
-                      >
-                        {c.label}
-                      </a>
-                    ))}
+                    {item.children.map((c) =>
+                      isInternalHref(c.href) ? (
+                        <Link
+                          key={c.label}
+                          href={c.href}
+                          className="block px-4 py-2 text-sm transition hover:bg-secondary hover:text-navy"
+                        >
+                          {c.label}
+                        </Link>
+                      ) : (
+                        <a
+                          key={c.label}
+                          href={c.href}
+                          target={c.href?.startsWith("http") ? "_blank" : undefined}
+                          rel={c.href?.startsWith("http") ? "noopener,noreferrer" : undefined}
+                          className="block px-4 py-2 text-sm transition hover:bg-secondary hover:text-navy"
+                        >
+                          {c.label}
+                        </a>
+                      ),
+                    )}
                   </div>
                 )}
               </li>
@@ -247,17 +274,23 @@ export function Header() {
 
         {open && (
           <div className="lg:hidden border-t border-white/10 px-4 py-3 space-y-1">
-            {nav.map((i) => (
-              <a
-                key={i.label}
-                href={i.href || "#"}
-                target={i.href?.startsWith("http") ? "_blank" : undefined}
-                rel={i.href?.startsWith("http") ? "noopener,noreferrer" : undefined}
-                className="block py-2 text-sm"
-              >
-                {i.label}
-              </a>
-            ))}
+            {nav.map((i) =>
+              isInternalHref(i.href) ? (
+                <Link key={i.label} href={i.href || "/"} className="block py-2 text-sm">
+                  {i.label}
+                </Link>
+              ) : (
+                <a
+                  key={i.label}
+                  href={i.href || "#"}
+                  target={i.href?.startsWith("http") ? "_blank" : undefined}
+                  rel={i.href?.startsWith("http") ? "noopener,noreferrer" : undefined}
+                  className="block py-2 text-sm"
+                >
+                  {i.label}
+                </a>
+              ),
+            )}
           </div>
         )}
       </div>

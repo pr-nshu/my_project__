@@ -3,11 +3,14 @@ import gym from "@/assets/campus-gym.jpg";
 import cycling from "@/assets/campus-cycling.jpg";
 import garden from "@/assets/campus-garden.jpg";
 
+const toAssetSrc = (asset: string | { src: string }) =>
+  typeof asset === "string" ? asset : asset.src;
+
 const items = [
-  { img: track, title: "Athletics & Track" },
-  { img: gym, title: "Strength & Fitness" },
-  { img: cycling, title: "Cycling Club" },
-  { img: garden, title: "Green Campus" },
+  { img: toAssetSrc(track), title: "Athletics & Track" },
+  { img: toAssetSrc(gym), title: "Strength & Fitness" },
+  { img: toAssetSrc(cycling), title: "Cycling Club" },
+  { img: toAssetSrc(garden), title: "Green Campus" },
 ];
 
 export function CampusLife() {

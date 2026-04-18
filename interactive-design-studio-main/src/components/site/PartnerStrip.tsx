@@ -7,15 +7,42 @@ import hciColombo from "@/assets/partners/hci-colombo.png";
 import cpv from "@/assets/partners/cpv.png";
 import prabhas from "@/assets/partners/prabhas.png";
 
+const toAssetSrc = (asset: string | { src: string }) =>
+  typeof asset === "string" ? asset : asset.src;
+
 const partners = [
-  { name: "ITEC", src: itec, href: "https://www.itecgoi.in/" },
-  { name: "Ministry of External Affairs, Government of India", src: mea, href: "https://www.mea.gov.in/" },
-  { name: "india.gov.in — The National Portal of India", src: indiagov, href: "https://www.india.gov.in/" },
-  { name: "Incredible India", src: incredibleIndia, href: "https://www.incredibleindia.gov.in/" },
-  { name: "Indian Council for Cultural Relations", src: iccr, href: "https://www.iccr.gov.in/" },
-  { name: "High Commission of India, Colombo — Sri Lanka", src: hciColombo, href: "https://www.hcicolombo.gov.in/" },
-  { name: "Consular, Passport & Visa Division", src: cpv, href: "https://www.mea.gov.in/cpv.htm" },
-  { name: "PRABHAS", src: prabhas, href: "https://prabhas.mea.gov.in/" },
+  { name: "ITEC", src: toAssetSrc(itec), href: "https://www.itecgoi.in/" },
+  {
+    name: "Ministry of External Affairs, Government of India",
+    src: toAssetSrc(mea),
+    href: "https://www.mea.gov.in/",
+  },
+  {
+    name: "india.gov.in — The National Portal of India",
+    src: toAssetSrc(indiagov),
+    href: "https://www.india.gov.in/",
+  },
+  {
+    name: "Incredible India",
+    src: toAssetSrc(incredibleIndia),
+    href: "https://www.incredibleindia.gov.in/",
+  },
+  {
+    name: "Indian Council for Cultural Relations",
+    src: toAssetSrc(iccr),
+    href: "https://www.iccr.gov.in/",
+  },
+  {
+    name: "High Commission of India, Colombo — Sri Lanka",
+    src: toAssetSrc(hciColombo),
+    href: "https://www.hcicolombo.gov.in/",
+  },
+  {
+    name: "Consular, Passport & Visa Division",
+    src: toAssetSrc(cpv),
+    href: "https://www.mea.gov.in/cpv.htm",
+  },
+  { name: "PRABHAS", src: toAssetSrc(prabhas), href: "https://prabhas.mea.gov.in/" },
 ];
 
 export function PartnerStrip() {

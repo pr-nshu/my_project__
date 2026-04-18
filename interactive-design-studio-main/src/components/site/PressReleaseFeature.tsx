@@ -26,9 +26,7 @@ export function PressReleaseFeature() {
           <p className="text-gold text-xs font-bold tracking-[0.2em] uppercase mb-3">
             Latest from the Consulate
           </p>
-          <h2 className="font-display text-3xl md:text-5xl font-bold text-navy">
-            Press Releases
-          </h2>
+          <h2 className="font-display text-3xl md:text-5xl font-bold text-navy">Press Releases</h2>
           <div className="h-1 w-16 bg-gold mt-4 rounded-full" />
         </div>
 

@@ -1,12 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
-import {
-  UserRound,
-  MessageCircle,
-  ChevronRight,
-  ArrowRight,
-  Mail,
-  Linkedin,
-} from "lucide-react";
+"use client";
+
+import Link from "next/link";
+import { UserRound, MessageCircle, ChevronRight, ArrowRight, Mail, Linkedin } from "lucide-react";
 import { TopBar } from "@/components/site/TopBar";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
@@ -47,34 +42,26 @@ const actionLinks = [
   },
 ];
 
-export const Route = createFileRoute("/consul-general")({
-  component: ConsulGeneralPage,
-  head: () => ({
-    meta: [
-      { title: "Consul General - Consulate General of India, Jaffna" },
-      {
-        name: "description",
-        content:
-          "Profile page for the Consul General at the Consulate General of India, Jaffna.",
-      },
-    ],
-  }),
-});
+const consulGeneralPhotoSrc =
+  typeof consulGeneralPhoto === "string" ? consulGeneralPhoto : consulGeneralPhoto.src;
 
 function Breadcrumbs() {
   return (
     <div className="mb-4 text-sm text-muted-foreground">
-      <a href="/" className="text-navy hover:text-gold transition-colors">
+      <Link href="/" className="text-navy transition-colors hover:text-gold">
         Home
-      </a>
+      </Link>
       <span className="mx-1">&gt;</span>
-      <a href="/consul-general" className="text-navy hover:text-gold transition-colors">
+      <Link href="/consul-general" className="text-navy transition-colors hover:text-gold">
         Consulate General
-      </a>
+      </Link>
       <span className="mx-1">&gt;</span>
-      <a href="/consul-general" className="font-medium text-navy hover:text-gold transition-colors">
+      <Link
+        href="/consul-general"
+        className="font-medium text-navy transition-colors hover:text-gold"
+      >
         Consul General
-      </a>
+      </Link>
     </div>
   );
 }
@@ -84,7 +71,7 @@ function ProfileCard() {
     <section className="rounded-lg border border-border bg-card p-4 shadow-soft md:p-5">
       <div className="group relative mx-auto w-full max-w-[260px] overflow-hidden rounded-2xl">
         <img
-          src={consulGeneralPhoto}
+          src={consulGeneralPhotoSrc}
           alt="Shri Sai Murali S., Consul General"
           className="h-auto w-full object-cover"
         />
@@ -124,7 +111,7 @@ function ProfileCard() {
         </div>
       </div>
       <div className="mt-4 text-center">
-        <h2 className="text-xl font-display font-semibold text-navy md:text-2xl">
+        <h2 className="font-display text-xl font-semibold text-navy md:text-2xl">
           Shri Sai Murali S.
         </h2>
         <p className="text-base text-navy/80 md:text-lg">Consul General</p>
@@ -148,14 +135,14 @@ function ActionLinksPanel() {
           >
             <div className="flex items-center justify-between gap-4">
               <div className="flex items-center gap-3">
-                <span className="rounded-full bg-navy/8 p-2 text-navy group-hover:text-gold transition-colors">
+                <span className="rounded-full bg-navy/8 p-2 text-navy transition-colors group-hover:text-gold">
                   <Icon className="h-5 w-5" />
                 </span>
-                <span className="text-lg font-medium text-navy group-hover:text-gold transition-colors md:text-xl">
+                <span className="text-lg font-medium text-navy transition-colors group-hover:text-gold md:text-xl">
                   {label}
                 </span>
               </div>
-              <ChevronRight className="h-5 w-5 text-navy/50 group-hover:text-gold transition-colors" />
+              <ChevronRight className="h-5 w-5 text-navy/50 transition-colors group-hover:text-gold" />
             </div>
             <p className="mt-2 text-sm text-foreground/75 md:text-base">{description}</p>
           </a>
@@ -193,7 +180,7 @@ function SideLinksPanel() {
   );
 }
 
-function ConsulGeneralPage() {
+export default function ConsulGeneralPage() {
   return (
     <div className="min-h-screen bg-background">
       <TopBar />

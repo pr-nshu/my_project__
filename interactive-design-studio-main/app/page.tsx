@@ -1,4 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
+"use client";
+
 import { TopBar } from "@/components/site/TopBar";
 import { Header } from "@/components/site/Header";
 import { HeroCarousel } from "@/components/site/HeroCarousel";
@@ -11,21 +12,7 @@ import { Events } from "@/components/site/Events";
 import { GovPrograms } from "@/components/site/GovPrograms";
 import { Footer } from "@/components/site/Footer";
 
-export const Route = createFileRoute("/")({
-  component: Index,
-  head: () => ({
-    meta: [
-      { title: "Rashtriya Raksha University — National Security is Supreme" },
-      {
-        name: "description",
-        content:
-          "Rashtriya Raksha University — an Institution of National Importance for security, strategic, and police studies, research and training.",
-      },
-    ],
-  }),
-});
-
-function Index() {
+export default function HomePage() {
   return (
     <div className="min-h-screen bg-background">
       <TopBar />

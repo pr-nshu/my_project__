@@ -171,9 +171,7 @@ export function Announcements() {
                 <div className="flex items-start gap-3 mb-2">
                   <div className="h-10 w-10 rounded-full bg-gradient-to-b from-saffron via-white to-[#1A8A3A] shrink-0 ring-1 ring-border" />
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm font-semibold text-navy truncate">
-                      {p.author}
-                    </p>
+                    <p className="text-sm font-semibold text-navy truncate">{p.author}</p>
                     <div className="flex items-center gap-2 mt-0.5">
                       {tab === "fb" ? (
                         <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-1.5 py-0.5 bg-[#1877F2] text-white rounded-sm">
@@ -191,12 +189,8 @@ export function Announcements() {
                     </div>
                   </div>
                 </div>
-                <p className="text-sm text-foreground/80 leading-relaxed line-clamp-5">
-                  {p.body}
-                </p>
-                <div className="mt-auto pt-3 text-[11px] text-muted-foreground">
-                  {p.time}
-                </div>
+                <p className="text-sm text-foreground/80 leading-relaxed line-clamp-5">{p.body}</p>
+                <div className="mt-auto pt-3 text-[11px] text-muted-foreground">{p.time}</div>
               </div>
             ))}
           </div>

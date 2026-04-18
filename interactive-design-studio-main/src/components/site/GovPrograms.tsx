@@ -3,27 +3,30 @@ import swachh from "@/assets/prog-swachh.png";
 import india from "@/assets/prog-india.png";
 import voter from "@/assets/prog-voter.png";
 
+const toAssetSrc = (asset: string | { src: string }) =>
+  typeof asset === "string" ? asset : asset.src;
+
 const programs = [
   {
-    img: bharat,
+    img: toAssetSrc(bharat),
     title: "Bharat",
     desc: "Government of India — Official Portal",
     href: "https://www.india.gov.in",
   },
   {
-    img: swachh,
+    img: toAssetSrc(swachh),
     title: "Swachh Bharat (Sweep)",
     desc: "Ek Kadam Swachhata Ki Ore",
     href: "https://swachhbharatmission.gov.in",
   },
   {
-    img: india,
+    img: toAssetSrc(india),
     title: "India",
     desc: "Incredible !ndia — Tourism Portal",
     href: "https://www.incredibleindia.org",
   },
   {
-    img: voter,
+    img: toAssetSrc(voter),
     title: "National Voter Photo",
     desc: "National Voter Service Portal",
     href: "https://www.nvsp.in",
@@ -38,9 +41,7 @@ export function GovPrograms() {
           <p className="text-gold text-xs font-bold tracking-[0.2em] uppercase mb-3">
             Government of India Initiatives
           </p>
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-navy">
-            Quick Links
-          </h2>
+          <h2 className="font-display text-3xl md:text-4xl font-bold text-navy">Quick Links</h2>
           <div className="h-1 w-16 bg-gold mt-4 rounded-full mx-auto" />
         </div>
 

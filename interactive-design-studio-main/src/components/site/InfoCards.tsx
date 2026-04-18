@@ -14,8 +14,16 @@ const blocks: {
     icon: Megaphone,
     items: [
       { date: "2026-04-12", text: "EAM visit to Sri Lanka — Joint Statement", href: "#" },
-      { date: "2026-04-05", text: "India hands over Emergency Medical Equipment to Northern Province", href: "#" },
-      { date: "2026-03-28", text: "SLINEX-2026 — India-Sri Lanka Joint Naval Exercise concludes", href: "#" },
+      {
+        date: "2026-04-05",
+        text: "India hands over Emergency Medical Equipment to Northern Province",
+        href: "#",
+      },
+      {
+        date: "2026-03-28",
+        text: "SLINEX-2026 — India-Sri Lanka Joint Naval Exercise concludes",
+        href: "#",
+      },
     ],
   },
   {
@@ -55,11 +63,15 @@ export function InfoCards() {
     <section className="relative -mt-16 z-20 mx-auto max-w-[1400px] px-4">
       {/* Flags header */}
       <div className="flex items-center justify-center gap-3 mb-5">
-        <span className="text-2xl md:text-3xl leading-none" aria-label="India">🇮🇳</span>
+        <span className="text-2xl md:text-3xl leading-none" aria-label="India">
+          🇮🇳
+        </span>
         <span className="font-display text-base md:text-lg font-semibold text-white drop-shadow">
           India · Sri Lanka
         </span>
-        <span className="text-2xl md:text-3xl leading-none" aria-label="Sri Lanka">🇱🇰</span>
+        <span className="text-2xl md:text-3xl leading-none" aria-label="Sri Lanka">
+          🇱🇰
+        </span>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -69,9 +81,7 @@ export function InfoCards() {
             <article
               key={key}
               className={`rounded-xl shadow-elevated overflow-hidden flex flex-col ${
-                isFeature
-                  ? "bg-navy text-primary-foreground"
-                  : "bg-card text-foreground"
+                isFeature ? "bg-navy text-primary-foreground" : "bg-card text-foreground"
               }`}
             >
               <header
@@ -104,9 +114,7 @@ export function InfoCards() {
                     <a
                       href={it.href}
                       className={`block text-sm leading-snug mt-0.5 transition ${
-                        isFeature
-                          ? "text-white/90 hover:text-gold"
-                          : "text-navy hover:text-gold"
+                        isFeature ? "text-white/90 hover:text-gold" : "text-navy hover:text-gold"
                       }`}
                     >
                       {it.text}

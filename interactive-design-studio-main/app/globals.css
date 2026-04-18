@@ -1,6 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap");
 @import "tailwindcss" source(none);
 @source "../src";
+@source "../app";
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
@@ -107,7 +108,11 @@
   --shadow-soft: 0 8px 30px -10px color-mix(in oklab, var(--navy) 18%, transparent);
   --gradient-navy: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 100%);
   --gradient-gold: linear-gradient(135deg, var(--gold) 0%, var(--gold-soft) 100%);
-  --gradient-hero-overlay: linear-gradient(180deg, color-mix(in oklab, var(--navy-deep) 30%, transparent) 0%, color-mix(in oklab, var(--navy-deep) 70%, transparent) 100%);
+  --gradient-hero-overlay: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--navy-deep) 30%, transparent) 0%,
+    color-mix(in oklab, var(--navy-deep) 70%, transparent) 100%
+  );
 
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
@@ -171,15 +176,23 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  h1, h2, h3, h4 {
+  h1,
+  h2,
+  h3,
+  h4 {
     font-family: var(--font-display);
     letter-spacing: -0.02em;
   }
 }
 
 @keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 .animate-marquee {
@@ -195,6 +208,7 @@ html.hc-black {
   filter: invert(1) hue-rotate(180deg);
   background: #fff;
 }
+
 html.hc-black img,
 html.hc-black video,
 html.hc-black svg,
@@ -207,4 +221,8 @@ html.hc-white body {
   background: #fff !important;
   color: #000 !important;
 }
-html.hc-white a { color: #000 !important; text-decoration: underline; }
+
+html.hc-white a {
+  color: #000 !important;
+  text-decoration: underline;
+}

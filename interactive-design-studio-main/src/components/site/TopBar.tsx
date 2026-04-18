@@ -42,7 +42,12 @@ export function TopBar() {
       <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-2 px-4 py-2">
         <div className="flex items-center gap-3">
           {[Facebook, Twitter, Linkedin, Instagram, Youtube].map((Icon, i) => (
-            <a key={i} href="#" aria-label="social" className="opacity-80 hover:opacity-100 hover:text-gold transition">
+            <a
+              key={i}
+              href="#"
+              aria-label="social"
+              className="opacity-80 hover:opacity-100 hover:text-gold transition"
+            >
               <Icon className="h-3.5 w-3.5" />
             </a>
           ))}

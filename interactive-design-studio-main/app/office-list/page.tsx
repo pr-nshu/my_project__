@@ -1,4 +1,6 @@
-import { createFileRoute } from "@tanstack/react-router";
+"use client";
+
+import Link from "next/link";
 import { TopBar } from "@/components/site/TopBar";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
@@ -56,21 +58,7 @@ const officerRows: OfficerRow[] = [
   },
 ];
 
-export const Route = createFileRoute("/office-list")({
-  component: OfficeListPage,
-  head: () => ({
-    meta: [
-      { title: "Office List - Consulate General of India, Jaffna" },
-      {
-        name: "description",
-        content:
-          "Office list and contact details of sections at the Consulate General of India, Jaffna.",
-      },
-    ],
-  }),
-});
-
-function OfficeListPage() {
+export default function OfficeListPage() {
   return (
     <div className="min-h-screen bg-background">
       <TopBar />
@@ -78,17 +66,20 @@ function OfficeListPage() {
 
       <main className="mx-auto max-w-6xl px-4 py-8 md:py-10">
         <div className="mb-4 text-sm text-muted-foreground">
-          <a href="/" className="text-navy hover:text-gold transition-colors">
+          <Link href="/" className="text-navy transition-colors hover:text-gold">
             Home
-          </a>
+          </Link>
           <span className="mx-1">&gt;</span>
-          <a href="/consul-general" className="text-navy hover:text-gold transition-colors">
+          <Link href="/consul-general" className="text-navy transition-colors hover:text-gold">
             Consulate General
-          </a>
+          </Link>
           <span className="mx-1">&gt;</span>
-          <a href="/office-list" className="font-medium text-navy hover:text-gold transition-colors">
+          <Link
+            href="/office-list"
+            className="font-medium text-navy transition-colors hover:text-gold"
+          >
             Officer List
-          </a>
+          </Link>
         </div>
 
         <section className="overflow-hidden rounded-lg border border-border bg-card shadow-soft">
@@ -126,7 +117,11 @@ function OfficeListPage() {
                 {officerRows.map((row, index) => (
                   <tr
                     key={`${row.section}-${row.designation}`}
-                    className={index % 2 === 0 ? "border-b border-border" : "border-b border-border bg-secondary/20"}
+                    className={
+                      index % 2 === 0
+                        ? "border-b border-border"
+                        : "border-b border-border bg-secondary/20"
+                    }
                   >
                     <td className="border-r border-border px-4 py-3 leading-relaxed text-foreground/90">
                       {row.section}
@@ -148,7 +143,8 @@ function OfficeListPage() {
           </div>
 
           <div className="border-t border-border px-4 py-5 text-sm text-foreground/80 md:px-6 md:text-base">
-            For appointment-specific queries, please contact the concerned section directly during office hours (Monday to Friday, 9:00 AM to 5:30 PM).
+            For appointment-specific queries, please contact the concerned section directly during
+            office hours (Monday to Friday, 9:00 AM to 5:30 PM).
           </div>
         </section>
       </main>

@@ -1,6 +1,9 @@
 import { ArrowRight } from "lucide-react";
 import ceremony from "@/assets/about-ceremony.jpg";
 
+const toAssetSrc = (asset: string | { src: string }) =>
+  typeof asset === "string" ? asset : asset.src;
+
 export function AboutSection() {
   return (
     <section className="py-16 px-4">
@@ -11,16 +14,17 @@ export function AboutSection() {
               An Institution of National Importance
             </p>
             <h2 className="font-display text-3xl md:text-5xl font-bold mb-6 leading-tight">
-              Consulate General of india 
+              Consulate General of india
             </h2>
             <p className="text-primary-foreground/80 leading-relaxed mb-8 text-[15px]">
-              The University is destined to grow as a model security educational University of India.
-              Its endeavors focus on highly professional security, strategic and police education,
-              research and training through its qualified civilian and security and police faculty,
-              committed human resource, motivated participants and students, intellectually stimulating
-              and professional disciplined environment and world-wide network, sharing and exchange.
-              It aims at providing security and strategic education in the contemporary and futuristic
-              security strategic and police studies and interdisciplinary areas.
+              The University is destined to grow as a model security educational University of
+              India. Its endeavors focus on highly professional security, strategic and police
+              education, research and training through its qualified civilian and security and
+              police faculty, committed human resource, motivated participants and students,
+              intellectually stimulating and professional disciplined environment and world-wide
+              network, sharing and exchange. It aims at providing security and strategic education
+              in the contemporary and futuristic security strategic and police studies and
+              interdisciplinary areas.
             </p>
             <a
               href="#"
@@ -32,7 +36,7 @@ export function AboutSection() {
           </div>
           <div className="relative">
             <img
-              src={ceremony}
+              src={toAssetSrc(ceremony)}
               alt="RRU convocation"
               className="rounded-2xl shadow-elevated w-full object-cover aspect-[4/3]"
               loading="lazy"

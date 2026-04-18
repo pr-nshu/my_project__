@@ -1,6 +1,9 @@
 import { ArrowRight, Quote, Mail, Linkedin } from "lucide-react";
 import vc from "@/assets/consul-general.png";
 
+const toAssetSrc = (asset: string | { src: string }) =>
+  typeof asset === "string" ? asset : asset.src;
+
 export function VCMessage() {
   return (
     <section className="py-20 px-4 bg-secondary/40">
@@ -9,14 +12,14 @@ export function VCMessage() {
           <div className="absolute -inset-3 bg-gradient-to-br from-gold/30 to-navy/20 rounded-2xl blur-2xl" />
           <div className="group relative mx-auto w-full max-w-sm overflow-hidden rounded-2xl">
             <img
-              src={vc}
+              src={toAssetSrc(vc)}
               alt="Consul General"
               className="relative w-full object-cover aspect-[4/5] shadow-elevated"
               loading="lazy"
             />
-            
+
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/25 via-transparent to-transparent opacity-100 transition-opacity duration-300 md:opacity-0 md:group-hover:opacity-100" />
-            
+
             <div className="absolute inset-x-3 bottom-3 rounded-2xl bg-gradient-to-r from-navy-deep/95 via-navy/95 to-navy-deep/95 px-4 py-3 text-white shadow-elevated opacity-100 transition-all duration-300 md:opacity-0 md:group-hover:opacity-100">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
@@ -51,9 +54,7 @@ export function VCMessage() {
             </div>
           </div>
           <div className="mt-5 text-center lg:text-left">
-            <h3 className="font-display text-xl font-bold text-navy">
-              Shri Sai Murali S.
-            </h3>
+            <h3 className="font-display text-xl font-bold text-navy">Shri Sai Murali S.</h3>
             <p className="text-sm text-muted-foreground">Consul General</p>
             <p className="text-xs text-gold font-semibold mt-1">
               Consulate General of India, Jaffna

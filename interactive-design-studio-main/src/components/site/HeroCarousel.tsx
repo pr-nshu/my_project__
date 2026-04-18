@@ -5,22 +5,18 @@ import slide3 from "@/assets/slide3.jpeg";
 import slide1 from "@/assets/slide1.jpeg";
 import slide2 from "@/assets/slide2.jpeg";
 
+const toAssetSrc = (asset: string | { src: string }) =>
+  typeof asset === "string" ? asset : asset.src;
 
 const slides = [
   {
-    image: slide1,
-    title: "Celebration of International Women's Day 2026 at JTCC",
-    readMoreUrl: "https://www.cgijaffna.gov.in/events/detail/791",
+    image: toAssetSrc(slide1),
   },
   {
-    image: slide2,
-    title: "Celebration of ITEC Day at JTCC",
-    readMoreUrl: "https://www.cgijaffna.gov.in/events/detail/788",
+    image: toAssetSrc(slide2),
   },
   {
-    image: slide3,
-    title: "St. Anthony's Feast at Katchatheevu",
-    readMoreUrl: "https://www.cgijaffna.gov.in/events/detail/790",
+    image: toAssetSrc(slide3),
   },
 ];
 
@@ -49,25 +45,6 @@ export function HeroCarousel() {
           <img src={s.image} alt="Hero slide" className="h-full w-full object-cover" />
         </motion.div>
       </AnimatePresence>
-
-      {s.title && (
-        <div className="absolute bottom-20 left-0 right-0 z-20 px-4 md:px-8">
-          <div className="mx-auto max-w-4xl rounded-xl bg-gradient-to-r from-black/35 via-black/25 to-black/35 px-5 py-4 text-white shadow-xl md:px-8 md:py-5">
-            <p className="text-center text-base font-semibold tracking-wide md:text-lg">
-              <span className="text-white">{s.title}</span>
-              <span className="mx-2 text-white/70">|</span>
-              <a
-                href={s.readMoreUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-block font-bold uppercase tracking-wider text-gold underline decoration-gold/80 underline-offset-4 transition-colors hover:text-white"
-              >
-                READ more
-              </a>
-            </p>
-          </div>
-        </div>
-      )}
 
       <button
         onClick={() => go(-1)}
