@@ -88,8 +88,8 @@ function LiveClock() {
   }, []);
 
   return (
-    <div className="text-[11px] md:text-xs text-navy/80 font-medium leading-tight space-y-1">
-      <div suppressHydrationWarning className="flex items-center gap-2 justify-end">
+    <div className="text-[10px] sm:text-[11px] md:text-xs text-navy/80 font-medium leading-tight space-y-1 text-right">
+      <div suppressHydrationWarning className="flex items-center gap-2 justify-end whitespace-nowrap">
         <span>{now ? formatTime(now, "Asia/Kolkata") : "\u00A0"}</span>
         <span
           aria-label="India"
@@ -102,7 +102,7 @@ function LiveClock() {
           <span className="absolute left-1/2 top-1/2 h-1 w-1 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#1a3c8a]" />
         </span>
       </div>
-      <div suppressHydrationWarning className="flex items-center gap-2 justify-end">
+      <div suppressHydrationWarning className="flex items-center gap-2 justify-end whitespace-nowrap">
         <span>{now ? formatTime(now, "Asia/Colombo") : "\u00A0"}</span>
         <img
           src={toAssetSrc(sriLankaFlag)}
@@ -149,7 +149,7 @@ function HeaderSearch() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="flex items-stretch w-full md:w-72">
+    <form onSubmit={onSubmit} className="flex w-full items-stretch md:w-72">
       <input
         type="search"
         value={q}
@@ -176,33 +176,33 @@ export function Header() {
     <header className="sticky top-0 z-40 shadow-soft">
       {/* Top white row: emblem + title + search + clocks */}
       <div className="bg-white text-navy border-b border-border">
-        <div className="mx-auto max-w-[1400px] px-4 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-          <div className="flex items-center justify-between gap-3">
-            <Link href="/" className="flex items-center gap-3 shrink-0">
+        <div className="mx-auto flex max-w-[1400px] flex-col gap-3 px-3 py-2 sm:px-4 sm:py-3 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex items-center justify-between gap-2 sm:gap-3">
+            <Link href="/" className="flex min-w-0 items-center gap-2 sm:gap-3 shrink-0">
               <img
                 src={toAssetSrc(satyamavJyata)}
                 alt="State Emblem of India — Satyamev Jayate"
                 width={64}
                 height={64}
-                className="h-16 w-16 object-contain"
+                className="h-12 w-12 object-contain sm:h-16 sm:w-16"
               />
-              <div className="leading-tight">
-                <div className="font-display text-base sm:text-lg md:text-xl font-bold text-navy">
+              <div className="min-w-0 leading-tight">
+                <div className="font-display text-[15px] font-bold text-navy sm:text-lg md:text-xl">
                   Consulate General of India
                 </div>
-                <div className="text-[11px] md:text-xs text-navy/70">Jaffna, Sri Lanka</div>
+                <div className="text-[10px] text-navy/70 sm:text-[11px] md:text-xs">Jaffna, Sri Lanka</div>
               </div>
             </Link>
             <button
-              className="lg:hidden p-2 text-navy"
+              className="rounded-md p-2 text-navy lg:hidden"
               onClick={() => setOpen((v) => !v)}
               aria-label="Toggle menu"
             >
-              {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+              {open ? <X className="h-5 w-5 sm:h-6 sm:w-6" /> : <Menu className="h-5 w-5 sm:h-6 sm:w-6" />}
             </button>
           </div>
 
-          <div className="flex flex-col md:flex-row md:items-center gap-3 md:gap-5 lg:justify-end">
+          <div className="flex flex-col gap-2 md:flex-row md:items-center md:gap-5 lg:justify-end">
             <HeaderSearch />
             <LiveClock />
           </div>
@@ -273,7 +273,7 @@ export function Header() {
         </nav>
 
         {open && (
-          <div className="lg:hidden border-t border-white/10 px-4 py-3 space-y-1">
+          <div className="space-y-1 border-t border-white/10 px-4 py-3 lg:hidden">
             {nav.map((i) =>
               isInternalHref(i.href) ? (
                 <Link key={i.label} href={i.href || "/"} className="block py-2 text-sm">

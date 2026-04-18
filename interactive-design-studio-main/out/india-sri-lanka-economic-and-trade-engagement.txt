@@ -1,0 +1,19 @@
+1:"$Sreact.fragment"
+2:I[9766,[],""]
+3:I[8924,[],""]
+4:I[1959,[],"ClientPageRoot"]
+5:I[3634,["609","static/chunks/609-a5c0fef069b83e5c.js","836","static/chunks/836-4e9ec8720409e74c.js","594","static/chunks/app/india-sri-lanka-economic-and-trade-engagement/page-dc7b02cbc5666b83.js"],"default"]
+8:I[4431,[],"OutletBoundary"]
+a:I[5278,[],"AsyncMetadataOutlet"]
+c:I[4431,[],"ViewportBoundary"]
+e:I[4431,[],"MetadataBoundary"]
+f:"$Sreact.suspense"
+11:I[7150,[],""]
+:HL["/_next/static/css/13359afbca29bb78.css","style"]
+0:{"P":null,"b":"XizqEPgRskH4hyn8JJf-S","p":"","c":["","india-sri-lanka-economic-and-trade-engagement"],"i":false,"f":[[["",{"children":["india-sri-lanka-economic-and-trade-engagement",{"children":["__PAGE__",{}]}]},"$undefined","$undefined",true],["",["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/13359afbca29bb78.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","children":["$","body",null,{"children":["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"flex min-h-screen items-center justify-center bg-background px-4","children":["$","div",null,{"className":"max-w-md text-center","children":[["$","h1",null,{"className":"text-7xl font-bold text-foreground","children":"404"}],["$","h2",null,{"className":"mt-4 text-xl font-semibold text-foreground","children":"Page not found"}],["$","p",null,{"className":"mt-2 text-sm text-muted-foreground","children":"The page you are looking for does not exist or has been moved."}],["$","div",null,{"className":"mt-6","children":["$","a",null,{"href":"/","className":"inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90","children":"Go home"}]}]]}]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]}]]}],{"children":["india-sri-lanka-economic-and-trade-engagement",["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],{"children":["__PAGE__",["$","$1","c",{"children":[["$","$L4",null,{"Component":"$5","searchParams":{},"params":{},"promises":["$@6","$@7"]}],null,["$","$L8",null,{"children":["$L9",["$","$La",null,{"promise":"$@b"}]]}]]}],{},null,false]},null,false]},null,false],["$","$1","h",{"children":[null,[["$","$Lc",null,{"children":"$Ld"}],null],["$","$Le",null,{"children":["$","div",null,{"hidden":true,"children":["$","$f",null,{"fallback":null,"children":"$L10"}]}]}]]}],false]],"m":"$undefined","G":["$11",[]],"s":false,"S":true}
+6:{}
+7:"$0:f:0:1:2:children:2:children:1:props:children:0:props:params"
+d:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+9:null
+b:{"metadata":[["$","title","0",{"children":"Consulate General of India, Jaffna"}],["$","meta","1",{"name":"description","content":"Official website for the Consulate General of India, Jaffna, Sri Lanka."}]],"error":null,"digest":"$undefined"}
+10:"$b:metadata"

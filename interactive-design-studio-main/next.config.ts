@@ -6,6 +6,10 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const nextConfig: NextConfig = {
   typedRoutes: false,
+  output: "export",
+  images: {
+    unoptimized: true,
+  },
   outputFileTracingRoot: __dirname,
   eslint: {
     ignoreDuringBuilds: true,
