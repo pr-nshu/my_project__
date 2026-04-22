@@ -1,48 +1,22 @@
-import itec from "@/assets/partners/itec.png";
-import mea from "@/assets/partners/mea.png";
-import indiagov from "@/assets/partners/indiagov.png";
-import incredibleIndia from "@/assets/partners/incredible-india.png";
-import iccr from "@/assets/partners/iccr.png";
-import hciColombo from "@/assets/partners/hci-colombo.png";
-import cpv from "@/assets/partners/cpv.png";
-import prabhas from "@/assets/partners/prabhas.png";
+import d1 from "@/assets/partners/download (1).png";
+import d2 from "@/assets/partners/download (2).png";
+import d3 from "@/assets/partners/download (3).png";
+import d4 from "@/assets/partners/download (4).png";
+import d5 from "@/assets/partners/download (5).png";
+import d6 from "@/assets/partners/download (6).png";
+import djpg from "@/assets/partners/download.jpg";
 
 const toAssetSrc = (asset: string | { src: string }) =>
   typeof asset === "string" ? asset : asset.src;
 
 const partners = [
-  { name: "ITEC", src: toAssetSrc(itec), href: "https://www.itecgoi.in/" },
-  {
-    name: "Ministry of External Affairs, Government of India",
-    src: toAssetSrc(mea),
-    href: "https://www.mea.gov.in/",
-  },
-  {
-    name: "india.gov.in — The National Portal of India",
-    src: toAssetSrc(indiagov),
-    href: "https://www.india.gov.in/",
-  },
-  {
-    name: "Incredible India",
-    src: toAssetSrc(incredibleIndia),
-    href: "https://www.incredibleindia.gov.in/",
-  },
-  {
-    name: "Indian Council for Cultural Relations",
-    src: toAssetSrc(iccr),
-    href: "https://www.iccr.gov.in/",
-  },
-  {
-    name: "High Commission of India, Colombo — Sri Lanka",
-    src: toAssetSrc(hciColombo),
-    href: "https://www.hcicolombo.gov.in/",
-  },
-  {
-    name: "Consular, Passport & Visa Division",
-    src: toAssetSrc(cpv),
-    href: "https://www.mea.gov.in/cpv.htm",
-  },
-  { name: "PRABHAS", src: toAssetSrc(prabhas), href: "https://prabhas.mea.gov.in/" },
+  { name: "Incredible India", src: toAssetSrc(d1), href: "https://www.incredibleindia.gov.in/en" },
+  { name: "Election Commission", src: toAssetSrc(d2), href: "https://voters.eci.gov.in/" },
+  { name: "India Government", src: toAssetSrc(d3), href: "https://www.india.gov.in/" },
+  { name: "Swachh Bharat Mission", src: toAssetSrc(d4), href: "https://swachhbharatmission.ddws.gov.in/" },
+  { name: "ICCR", src: toAssetSrc(d5), href: "https://iccr.gov.in/home" },
+  { name: "MEA", src: toAssetSrc(d6), href: "https://www.mea.gov.in/" },
+  { name: "ITEC", src: toAssetSrc(djpg), href: "https://www.itecgoi.in/index" },
 ];
 
 export function PartnerStrip() {

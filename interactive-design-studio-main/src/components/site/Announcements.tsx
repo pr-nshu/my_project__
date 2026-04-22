@@ -78,18 +78,18 @@ export function Announcements() {
   const current = announcements[index];
 
   return (
-    <section className="bg-background px-4 py-12 sm:py-14 md:py-16">
-      <div className="mx-auto grid max-w-[1400px] items-stretch gap-4 lg:grid-cols-[1fr_1.3fr] lg:gap-6">
+    <section className="py-16 px-4 bg-background">
+      <div className="mx-auto max-w-[1400px] grid lg:grid-cols-[1fr_1.3fr] gap-6 items-stretch">
         {/* Announcements card */}
-        <article className="relative flex min-h-[260px] flex-col overflow-hidden rounded-2xl bg-navy p-5 text-primary-foreground shadow-elevated sm:min-h-[300px] sm:p-6 md:p-8">
+        <article className="relative rounded-2xl bg-navy text-primary-foreground overflow-hidden shadow-elevated p-8 flex flex-col min-h-[320px]">
           {/* decorative circle */}
           <div className="pointer-events-none absolute -bottom-20 -left-20 h-72 w-72 rounded-full bg-white/5" />
 
-          <h3 className="mb-4 font-display text-2xl font-extrabold text-white sm:text-3xl md:text-4xl">
+          <h3 className="font-display text-3xl md:text-4xl font-extrabold text-white mb-5">
             Announcements
           </h3>
 
-          <div className="mb-3 flex items-center gap-2 text-sm font-semibold text-gold">
+          <div className="flex items-center gap-2 text-gold text-sm font-semibold mb-3">
             <Calendar className="h-4 w-4" />
             <span>{current.date}</span>
           </div>
@@ -98,20 +98,20 @@ export function Announcements() {
             href={current.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex-1 text-base font-semibold leading-snug text-white transition-colors hover:text-gold sm:text-lg md:text-xl"
+            className="text-white text-lg md:text-xl font-semibold leading-snug flex-1 hover:text-gold transition-colors"
           >
             {current.title}
           </a>
 
-          <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between sm:gap-0">
+          <div className="mt-6 flex items-end justify-between">
             <a
               href="#"
-              className="inline-flex items-center gap-1 font-semibold text-white transition hover:text-gold"
+              className="inline-flex items-center gap-1 text-white font-semibold hover:text-gold transition"
             >
               View All <ArrowRight className="h-4 w-4" />
             </a>
 
-            <div className="flex items-center gap-3 self-end sm:self-auto">
+            <div className="flex items-center gap-3">
               <div className="flex items-center gap-1.5">
                 {announcements.map((_, i) => (
                   <button
@@ -136,11 +136,11 @@ export function Announcements() {
         </article>
 
         {/* Social Updates card */}
-        <article className="flex min-h-[280px] flex-col overflow-hidden rounded-2xl bg-card shadow-elevated sm:min-h-[320px]">
-          <div className="flex items-center gap-6 border-b border-border px-4 pt-4 sm:gap-8 sm:px-6 sm:pt-5">
+        <article className="rounded-2xl bg-card shadow-elevated overflow-hidden flex flex-col min-h-[320px]">
+          <div className="flex items-center gap-8 px-6 pt-5 border-b border-border">
             <button
               onClick={() => setTab("fb")}
-              className={`relative pb-3 font-display text-base font-bold transition sm:text-lg md:text-xl ${
+              className={`pb-3 font-display text-lg md:text-xl font-bold transition relative ${
                 tab === "fb" ? "text-saffron" : "text-muted-foreground hover:text-navy"
               }`}
             >
@@ -151,7 +151,7 @@ export function Announcements() {
             </button>
             <button
               onClick={() => setTab("tw")}
-              className={`relative pb-3 font-display text-base font-bold transition sm:text-lg md:text-xl ${
+              className={`pb-3 font-display text-lg md:text-xl font-bold transition relative ${
                 tab === "tw" ? "text-saffron" : "text-muted-foreground hover:text-navy"
               }`}
             >
@@ -162,34 +162,38 @@ export function Announcements() {
             </button>
           </div>
 
-          <div className="grid flex-1 gap-3 p-4 sm:grid-cols-2 sm:gap-4 sm:p-5">
+          <div className="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 gap-4 flex-1">
             {(tab === "fb" ? fbPosts : twPosts).map((p, i) => (
               <div
                 key={i}
-                className="flex flex-col rounded-lg border border-border bg-background/50 p-3 sm:p-4"
+                className="min-w-0 border border-border rounded-lg p-3 sm:p-4 flex flex-col bg-background/50 overflow-hidden"
               >
                 <div className="flex items-start gap-3 mb-2">
                   <div className="h-10 w-10 rounded-full bg-gradient-to-b from-saffron via-white to-[#1A8A3A] shrink-0 ring-1 ring-border" />
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm font-semibold text-navy truncate">{p.author}</p>
-                    <div className="flex items-center gap-2 mt-0.5">
+                    <p className="text-sm font-semibold text-navy leading-snug whitespace-normal break-words">
+                      {p.author}
+                    </p>
+                    <div className="mt-0.5 flex flex-wrap items-center gap-2">
                       {tab === "fb" ? (
-                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-1.5 py-0.5 bg-[#1877F2] text-white rounded-sm">
+                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-1.5 py-0.5 bg-[#1877F2] text-white rounded-sm shrink-0">
                           <Facebook className="h-3 w-3" /> Follow Page
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-1.5 py-0.5 bg-[#1DA1F2] text-white rounded-sm">
+                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-1.5 py-0.5 bg-[#1DA1F2] text-white rounded-sm shrink-0">
                           <Twitter className="h-3 w-3" /> Follow
                         </span>
                       )}
-                      <span className="text-[11px] text-muted-foreground">
+                      <span className="min-w-0 text-[11px] text-muted-foreground break-words">
                         {(p as { followers?: string }).followers ??
                           (p as { handle?: string }).handle}
                       </span>
                     </div>
                   </div>
                 </div>
-                <p className="line-clamp-5 text-sm leading-relaxed text-foreground/80">{p.body}</p>
+                <p className="text-sm text-foreground/80 leading-relaxed whitespace-normal break-words overflow-visible line-clamp-none md:line-clamp-5">
+                  {p.body}
+                </p>
                 <div className="mt-auto pt-3 text-[11px] text-muted-foreground">{p.time}</div>
               </div>
             ))}

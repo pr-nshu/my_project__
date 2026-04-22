@@ -6,11 +6,11 @@ const toAssetSrc = (asset: string | { src: string }) =>
 
 export function VCMessage() {
   return (
-    <section className="bg-secondary/40 px-4 py-12 sm:py-16 md:py-20">
-      <div className="mx-auto grid max-w-[1400px] items-center gap-8 lg:grid-cols-[420px_1fr] lg:gap-12">
-        <div className="relative mx-auto w-full max-w-sm lg:mx-0">
-          <div className="absolute -inset-2 rounded-2xl bg-gradient-to-br from-gold/30 to-navy/20 blur-2xl sm:-inset-3" />
-          <div className="group relative mx-auto w-full overflow-hidden rounded-2xl">
+    <section className="py-20 px-4 bg-secondary/40">
+      <div className="mx-auto max-w-[1400px] grid lg:grid-cols-[420px_1fr] gap-12 items-center">
+        <div className="relative mx-auto lg:mx-0">
+          <div className="absolute -inset-3 bg-gradient-to-br from-gold/30 to-navy/20 rounded-2xl blur-2xl" />
+          <div className="group relative mx-auto w-full max-w-sm overflow-hidden rounded-2xl">
             <img
               src={toAssetSrc(vc)}
               alt="Consul General"
@@ -53,8 +53,8 @@ export function VCMessage() {
               </div>
             </div>
           </div>
-          <div className="mt-4 text-center lg:mt-5 lg:text-left">
-            <h3 className="font-display text-lg font-bold text-navy sm:text-xl">Shri Sai Murali S.</h3>
+          <div className="mt-5 text-center lg:text-left">
+            <h3 className="font-display text-xl font-bold text-navy">Shri Sai Murali S.</h3>
             <p className="text-sm text-muted-foreground">Consul General</p>
             <p className="text-xs text-gold font-semibold mt-1">
               Consulate General of India, Jaffna
@@ -62,15 +62,15 @@ export function VCMessage() {
           </div>
         </div>
 
-        <div className="text-center lg:text-left">
-          <h2 className="font-display text-2xl font-bold text-navy mb-2 sm:text-3xl md:text-5xl">
+        <div>
+          <h2 className="font-display text-3xl md:text-5xl font-bold text-navy mb-2">
             Consul General's Message
           </h2>
-          <div className="mx-auto h-1 w-16 rounded-full bg-gold mb-6 lg:mx-0 lg:mb-8" />
+          <div className="h-1 w-16 bg-gold mb-8 rounded-full" />
 
-          <div className="relative mb-6 border-l-4 border-gold pl-5 sm:pl-8 text-left">
+          <div className="relative pl-8 mb-6 border-l-4 border-gold">
             <Quote className="absolute -left-4 -top-2 h-7 w-7 text-gold bg-secondary/40 p-1" />
-            <p className="text-[14px] leading-relaxed text-foreground/85 sm:text-[15px]">
+            <p className="text-foreground/85 leading-relaxed text-[15px]">
               The Consulate General of India in Jaffna is committed to strengthening the deep-rooted
               ties of friendship, culture, and cooperation between India and Sri Lanka. We work to
               serve the Indian community, promote trade and investment, expand educational and
@@ -78,7 +78,7 @@ export function VCMessage() {
             </p>
           </div>
 
-          <p className="mb-8 text-[14px] leading-relaxed text-foreground/75 sm:text-[15px]">
+          <p className="text-foreground/75 leading-relaxed mb-8 text-[15px]">
             Guided by the spirit of <em>Vasudhaiva Kutumbakam</em> — the world is one family — we
             stand ready to assist every visitor, student, trader, and member of the diaspora across
             the Northern and Eastern Provinces of Sri Lanka.
@@ -86,7 +86,7 @@ export function VCMessage() {
 
           <a
             href="#"
-            className="inline-flex items-center gap-2 rounded-md bg-navy px-5 py-3 font-semibold text-primary-foreground transition hover:bg-navy-deep sm:px-6"
+            className="inline-flex items-center gap-2 bg-navy text-primary-foreground font-semibold px-6 py-3 rounded-md hover:bg-navy-deep transition group"
           >
             Read Full Message
             <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition" />

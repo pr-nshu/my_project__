@@ -79,23 +79,6 @@ export function HeroCarousel() {
         </div>
       </div>
 
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={`label-${i}`}
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: 8 }}
-          transition={{ duration: 0.5, ease: "easeOut" }}
-          className="absolute bottom-4 left-1/2 z-20 w-[calc(100%-2rem)] max-w-[900px] -translate-x-1/2 md:bottom-6"
-        >
-          <div className="rounded-2xl bg-navy/95 px-4 py-2 text-center shadow-elevated md:px-6 md:py-3">
-            <span className="font-display text-sm font-semibold text-white md:text-lg">
-              India · Sri Lanka
-            </span>
-          </div>
-        </motion.div>
-      </AnimatePresence>
-
       <button
         onClick={() => go(-1)}
         className="absolute left-3 top-1/2 z-20 -translate-y-1/2 rounded-full bg-white/90 p-2 text-navy shadow-soft transition hover:bg-white md:left-6"
@@ -111,7 +94,7 @@ export function HeroCarousel() {
         <ChevronRight className="h-5 w-5" />
       </button>
 
-      <div className="absolute bottom-5 left-1/2 z-20 flex -translate-x-1/2 gap-2 md:bottom-6">
+      <div className="absolute bottom-4 left-1/2 z-20 flex -translate-x-1/2 gap-2 md:bottom-6">
         {slides.map((_, idx) => (
           <button
             key={idx}

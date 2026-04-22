@@ -60,13 +60,13 @@ const blocks: {
 
 export function InfoCards() {
   return (
-    <section className="relative -mt-16 z-20 mx-auto max-w-[1400px] px-4">
+    <section className="relative -mt-8 z-20 mx-auto max-w-[1400px] px-4 md:-mt-16">
       {/* Flags header */}
       <div className="flex items-center justify-center gap-3 mb-5">
         <span className="text-2xl md:text-3xl leading-none" aria-label="India">
           🇮🇳
         </span>
-        <span className="font-display text-base md:text-lg font-semibold text-white drop-shadow">
+        <span className="font-display text-sm md:text-lg font-semibold text-white drop-shadow">
           India · Sri Lanka
         </span>
         <span className="text-2xl md:text-3xl leading-none" aria-label="Sri Lanka">
